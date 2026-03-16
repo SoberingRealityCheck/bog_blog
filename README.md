@@ -1,24 +1,40 @@
-# README
+# Bog Blog
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Super basic Ruby on Rails blog app to learn how this stuff works.
 
-Things you may want to cover:
+## Ruby version
 
-* Ruby version
+Ruby 3.3.7, Rails 8.1.2
 
-* System dependencies
+## System dependencies
 
-* Configuration
+- Ruby 3.3.7 (via rbenv)
+- SQLite3
+- Foreman (`gem install foreman`)
 
-* Database creation
+## Configuration
 
-* Database initialization
+Install dependencies:
 
-* How to run the test suite
+    bundle install
 
-* Services (job queues, cache servers, search engines, etc.)
+## Database creation and initialization
 
-* Deployment instructions
+    rails db:create db:migrate
 
-* ...
+## Running the app
+
+    bin/dev
+
+Visit http://localhost:3000
+
+## Features
+
+- Create, edit, and delete blog posts (requires account)
+- Comment on posts
+- User authentication via Devise
+- Styled with Tailwind CSS
+
+## How to run the test suite
+
+    rails test

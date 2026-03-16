@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Bog Blog" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Bog Blog">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+  <nav class="bg-green-800 text-white px-6 py-4 flex justify-between items-center">
+    <span class="font-bold text-xl"><%= link_to "Bog Blog", root_path, class: "text-white no-underline" %></span>
+    <div>
+      <%= link_to "All Posts", posts_path, class: "text-white mr-4" %>
+      <%= link_to "New Post", new_post_path, class: "text-white" %>
+      <% if user_signed_in? %>
+        <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "text-white bg-transparent border-none cursor-pointer" %>
+      <% else %>
+        <%= link_to "Sign In", new_user_session_path, class: "text-white mr-4" %>
+        <%= link_to "Sign Up", new_user_registration_path, class: "text-white" %>
+      <% end %>
+    </div>
+  </nav>
+
+  <main class="container mx-auto mt-10 px-5">
+    <%= yield %>
+  </main>
+</body>
+</html>
